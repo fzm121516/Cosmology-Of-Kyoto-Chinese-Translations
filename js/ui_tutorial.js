@@ -4,10 +4,10 @@ const CokTutorial = (() => {
   const $ = (id) => document.getElementById(id);
   const T = (...a) => UiText.t(...a);
   const lang = () => (['ru', 'en', 'ja'].includes(CokUI.lang()) ? CokUI.lang() : 'en');
-  const pic = (id) => lang()==='ru' ? 'tut/zh_'+id+'.svg' : 'tut/' + lang() + '_' + id + '.png';
+  const pic = (id) => lang()==='ru' ? 'tut/zh_'+id+'.svg?v=2' : 'tut/' + lang() + '_' + id + '.png';
   const txt = (id) => { const k = 'tut.' + id + (touch ? '.m' : ''); const v = T(k); return v === k ? T('tut.' + id) : v; };
   const CHIPS = {
-    ru: [["yes","是",["是","愿意"]],["no","否",["不","不要"]],["other","其他",["沉默"]]],
+    ru: [["yes","是",["借钱"]],["no","否",["不借"]],["other","其他",["保持沉默"]]],
     en: [['yes', 'Yes', ['yes', 'I need some']], ['no', 'No', ['no', 'not']], ['other', 'Other', ['Say nothing']]],
     ja: [['yes', 'はい', ['はい', 'いる']], ['no', 'いいえ', ['いいえ', 'いらない']], ['other', 'その他', ['黙る']]],
   };

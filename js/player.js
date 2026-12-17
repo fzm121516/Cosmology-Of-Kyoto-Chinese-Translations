@@ -224,7 +224,7 @@ class Player {
       if (bytes[i] === 0x58 && bytes[i + 1] === 0x46 && bytes[i + 2] === 0x49 && bytes[i + 3] === 0x52 &&
           bytes[i + 8] === 0x33 && bytes[i + 9] === 0x39 && bytes[i + 10] === 0x56 && bytes[i + 11] === 0x4d) { at = i; break; }
     }
-    if (at < 0) throw new Error('В ' + exeName + ' не найден стартовый фильм');
+    if (at < 0) throw new Error('在 ' + exeName + ' 中找不到开场场景');
     mv = new Movie(bytes.subarray(at), exeName, at);
     }
     this.prepareMovie(mv);

@@ -27,8 +27,8 @@ const Bundle = (() => {
       const s = document.createElement('script');
       const fresh = key === 'index' || key === 't:ru' || key === 'i:ru';
       s.src = root + src + (fresh ? '?t=' + Date.now() : COK2.idx && COK2.idx.build ? '?b=' + COK2.idx.build : '');
-      s.onload = () => { s.remove(); if (COK2.waiters.get(key) === resolve) { COK2.waiters.delete(key); reject(new Error('пустой файл ' + src)); } };
-      s.onerror = () => { s.remove(); COK2.waiters.delete(key); loading.delete(key); reject(new Error('не загрузился ' + root + src)); };
+      s.onload = () => { s.remove(); if (COK2.waiters.get(key) === resolve) { COK2.waiters.delete(key); reject(new Error('文件内容为空：' + src)); } };
+      s.onerror = () => { s.remove(); COK2.waiters.delete(key); loading.delete(key); reject(new Error('无法加载文件：' + root + src)); };
       document.head.appendChild(s);
     });
     loading.set(key, p);
@@ -64,7 +64,7 @@ const Bundle = (() => {
       has(path) { return files.has(path.toUpperCase()); },
       async movie(path) {
         const key = path.toUpperCase(), f = files.get(key);
-        if (!f || f.kind !== 'movie') throw new Error('нет фильма ' + path);
+        if (!f || f.kind !== 'movie') throw new Error('找不到场景文件：' + path);
         if (movieCache.has(key)) return movieCache.get(key);
         const p = (async () => {
           if (COK2.idx.packed) await load('b:' + f.id, 'b/' + f.id + '.js');
@@ -72,7 +72,7 @@ const Bundle = (() => {
           const j = COK2.movies.get(f.id);
           const z = fromBase64(COK2.blobs.get(f.id));
           const data = await inflate(z);
-          if (data.length !== j.blob.size) throw new Error('блок фильма ' + f.id + ' повреждён');
+          if (data.length !== j.blob.size) throw new Error('场景数据块 ' + f.id + ' 已损坏');
           return new BundleMovie(j, data, lang && COK2.texts[lang], f.id);
         })();
         movieCache.set(key, p);
@@ -80,7 +80,7 @@ const Bundle = (() => {
       },
       async soundFile(path) {
         const f = files.get(path.toUpperCase());
-        if (!f || f.kind !== 'sound') throw new Error('нет звукового файла ' + path);
+        if (!f || f.kind !== 'sound') throw new Error('找不到音频文件：' + path);
         await load('s:' + f.n, 's/' + f.n + '.js');
         const s = COK2.sfiles.get(f.n);
         if (!s.pcm) s.pcm = await inflate(fromBase64(s.b64));
@@ -88,7 +88,7 @@ const Bundle = (() => {
       },
       async file(path) {
         const f = files.get(path.toUpperCase());
-        if (!f || f.kind !== 'file') throw new Error('нет файла игры ' + path);
+        if (!f || f.kind !== 'file') throw new Error('找不到游戏文件：' + path);
         await load('f:' + f.n, 'f/' + f.n + '.js');
         return fromBase64(COK2.files.get(f.n));
       },
@@ -196,7 +196,19 @@ class BundleMovie {
     if (!e || !e.snd) return null;
     return e.snd.ext ? { rate: e.snd.rate, samples: this.at(e.snd.at), ext: true } : { rate: e.snd.rate, samples: this.at(e.snd.at) };
   }
-  score() { return this._scoreFrames(this.j.score); }
+  score() {
+    const frames = this._scoreFrames(this.j.score);
+    // The English index has an unused third Politics page (Pol5).
+    // Reuse page one's Next arrow only when the translation fills that page.
+    if ((this.id === 'FINDFLDR/FINDE2' || this.id === 'FINDFLDR/FINDE_M') &&
+        this.tr?.[this.id + ':249']) {
+      const page = label => frames[this.j.labels[label]].sprites; // first frame after the marker
+      const next = page('3-1').find(sp => sp.cast === 94);
+      const second = page('3-2');
+      second.splice(second.findIndex(sp => sp.ch === 8), 0, { ...next });
+    }
+    return frames;
+  }
   filmloop(num) {
     const e = this.j.cast[num];
     return e && e.film ? this._scoreFrames(e.film) : [];

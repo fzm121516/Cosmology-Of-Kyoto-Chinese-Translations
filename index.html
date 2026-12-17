@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b0b0d">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon64.png">
-<link rel="apple-touch-icon" href="favicon64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="tut/favicon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="tut/favicon64.png">
+<link rel="apple-touch-icon" href="tut/favicon64.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -589,50 +589,50 @@
 <div id="wrap"><canvas id="stage" width="640" height="480"></canvas></div>
 <div id="menu">
   <h1>京都千年物语</h1>
-  <button id="play" hidden data-t="play">Играть</button>
-  <div id="startlang"><span data-t="lang.label">Язык:</span><span class="seg3"><button type="button" data-lang="ru">简体中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="ja">日本語</button></span></div>
+  <button id="play" hidden data-t="play">开始游戏</button>
+  <div id="startlang"><span data-t="lang.label">语言：</span><span class="seg3"><button type="button" data-lang="ru">简体中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="ja">日本語</button></span></div>
   <p class="note" id="startlangnote" hidden></p>
   <div id="status"></div>
 </div>
-<button id="skip" hidden data-t="skip">Пропустить заставку ▸▸</button>
-<button id="backmenu" hidden data-t="back">← Главное меню</button>
+<button id="skip" hidden data-t="skip">跳过开场 ▸▸</button>
+<button id="backmenu" hidden data-t="back">← 主菜单</button>
 <div id="chips"></div>
-<div id="clickhint" hidden data-t="click.continue">Щёлкните, чтобы продолжить</div>
-<button type="button" id="keybtn" hidden data-t="key.continue" data-t-title="key.continue.tip">⌨ Нажать клавишу</button>
-<div id="loading" hidden><span class="spin"></span><span data-t="loading.scene">Загрузка…</span></div>
-<div id="bar"><button id="bartoggle" type="button" aria-expanded="true"><i class="ic" data-ic="menu"></i><span class="lbl" data-t="bar.menubtn">Меню</span></button><div id="barpanel"><div id="tiles"><button id="savebtn" type="button" data-t-title="bar.save.tip"><i class="ic" data-ic="save"></i><span class="lbl" data-t="bar.save">Сохранить</span></button><button id="mainbtn" type="button" data-t-title="bar.menu.tip"><i class="ic" data-ic="home"></i><span class="lbl" data-t="bar.menu">Главное меню</span></button><button id="setbtn" type="button" data-t-title="bar.set.tip"><i class="ic" data-ic="set"></i><span class="lbl" data-t="bar.set">Настройки</span></button></div><div id="volrow"><div id="volbox" class="vol"><button type="button" class="volmute">🔊</button><input class="volrange" id="vol" type="range" min="0" max="100" step="1" data-t-title="bar.vol.tip"><button type="button" class="volpct" data-t-title="vol.presets.tip">35%</button></div><button id="fs" data-t-title="bar.fs.tip"><i class="ic" data-ic="fs"></i></button></div></div></div>
+<div id="clickhint" hidden data-t="click.continue">点击继续</div>
+<button type="button" id="keybtn" hidden data-t="key.continue" data-t-title="key.continue.tip">⌨ 按任意键继续</button>
+<div id="loading" hidden><span class="spin"></span><span data-t="loading.scene">正在加载场景……</span></div>
+<div id="bar"><button id="bartoggle" type="button" aria-expanded="true"><i class="ic" data-ic="menu"></i><span class="lbl" data-t="bar.menubtn">菜单</span></button><div id="barpanel"><div id="tiles"><button id="savebtn" type="button" data-t-title="bar.save.tip"><i class="ic" data-ic="save"></i><span class="lbl" data-t="bar.save">存档</span></button><button id="mainbtn" type="button" data-t-title="bar.menu.tip"><i class="ic" data-ic="home"></i><span class="lbl" data-t="bar.menu">主菜单</span></button><button id="setbtn" type="button" data-t-title="bar.set.tip"><i class="ic" data-ic="set"></i><span class="lbl" data-t="bar.set">设置</span></button></div><div id="volrow"><div id="volbox" class="vol"><button type="button" class="volmute">🔊</button><input class="volrange" id="vol" type="range" min="0" max="100" step="1" data-t-title="bar.vol.tip"><button type="button" class="volpct" data-t-title="vol.presets.tip">35%</button></div><button id="fs" data-t-title="bar.fs.tip"><i class="ic" data-ic="fs"></i></button></div></div></div>
 <div id="settings"><div class="panel" role="dialog" data-t-label="set.title">
-  <div class="panel-head"><h2 data-t="set.title">Настройки</h2><button type="button" id="st-close" data-t-title="set.close">×</button></div>
-  <section class="sec-game"><b data-t="set.game">Игра</b><div class="card">
-    <div class="btns" style="--n:3"><button type="button" id="st-save" data-t="set.save">💾 Сохранить</button><button type="button" id="st-load" data-t="set.load">📂 Загрузить</button><button type="button" id="st-menu" data-t="set.menu">⌂ Главное меню</button></div>
+  <div class="panel-head"><h2 data-t="set.title">设置</h2><button type="button" id="st-close" data-t-title="set.close">×</button></div>
+  <section class="sec-game"><b data-t="set.game">游戏</b><div class="card">
+    <div class="btns" style="--n:3"><button type="button" id="st-save" data-t="set.save">💾 存档</button><button type="button" id="st-load" data-t="set.load">📂 读档</button><button type="button" id="st-menu" data-t="set.menu">⌂ 主菜单</button></div>
   </div></section>
-  <section class="sec-lang"><b data-t="set.lang">Язык</b><div class="card">
+  <section class="sec-lang"><b data-t="set.lang">语言</b><div class="card">
     <div class="btns" style="--n:3"><button type="button" data-lang="ru">简体中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="ja">日本語</button></div>
     <p class="note" id="langnote" hidden></p>
   </div></section>
-  <section class="sec-hints"><b data-t="set.hints">Подсказки</b><div class="card">
-    <div class="hintsrow"><label class="switch"><input type="checkbox" id="hints"><span data-t="set.hints.on">Показывать подсказки</span></label><button type="button" class="helpbtn" id="st-help" data-t-title="set.hints.what">?</button></div>
-    <p class="help" data-t="set.hints.help">Подписи у оранжевых квадратов внизу: слева карма, справа деньги. Зажмите квадрат, чтобы увидеть шкалу. Стороны света вместо иероглифов компаса. Варианты ответов в разговорах.</p>
+  <section class="sec-hints"><b data-t="set.hints">提示</b><div class="card">
+    <div class="hintsrow"><label class="switch"><input type="checkbox" id="hints"><span data-t="set.hints.on">显示标注和备选回答</span></label><button type="button" class="helpbtn" id="st-help" data-t-title="set.hints.what">?</button></div>
+    <p class="help" data-t="set.hints.help">在顶部显示方位，在底部标出业（左）和钱财（右）。按住方框可查看数值。有人提问时，左侧会显示备选回答。</p>
   </div></section>
-  <section class="sec-screen"><b data-t="set.screen">Экран</b><div class="card">
-    <div class="btns" style="--n:2"><button type="button" id="scale">Картинка: чёткие пиксели</button><button type="button" id="fs2" data-t="set.fs">Во весь экран</button></div>
-    <button type="button" class="minor" id="dbg" data-t="set.debug">Отладка</button>
+  <section class="sec-screen"><b data-t="set.screen">画面</b><div class="card">
+    <div class="btns" style="--n:2"><button type="button" id="scale">画质：清晰</button><button type="button" id="fs2" data-t="set.fs">全屏</button></div>
+    <button type="button" class="minor" id="dbg" data-t="set.debug">调试</button>
   </div></section>
-  <section class="sec-sound"><b data-t="set.sound">Звук</b><div class="card">
+  <section class="sec-sound"><b data-t="set.sound">声音</b><div class="card">
     <div class="vol vol-set"><button type="button" class="volmute">🔊</button><input class="volrange" type="range" min="0" max="100" step="1" data-t-title="bar.vol.tip"><span class="volpct">35%</span></div>
     <div class="btns volpresets" style="--n:5"><button type="button" data-vol="0">0%</button><button type="button" data-vol="25">25%</button><button type="button" data-vol="50">50%</button><button type="button" data-vol="75">75%</button><button type="button" data-vol="100">100%</button></div>
   </div></section>
 </div></div>
 <div id="volpop" hidden><div class="btns" style="--n:5"><button type="button" data-vol="0">0%</button><button type="button" data-vol="25">25%</button><button type="button" data-vol="50">50%</button><button type="button" data-vol="75">75%</button><button type="button" data-vol="100">100%</button></div></div>
-<div id="confirm"><div><p id="cf-text"></p><p class="fd-buttons"><span></span><button type="button" id="cf-cancel" data-t="cancel">Отмена</button><button type="button" id="cf-ok">Да</button></p></div></div>
+<div id="confirm"><div><p id="cf-text"></p><p class="fd-buttons"><span></span><button type="button" id="cf-cancel" data-t="cancel">取消</button><button type="button" id="cf-ok">是</button></p></div></div>
 <div id="toast"></div>
 <div id="debug"></div>
 <div id="filedlg"><form>
   <h3 id="fd-title"></h3>
   <div id="fd-list"></div>
-  <label id="fd-namebox"><span data-t="fd.name">Имя файла</span> <input id="fd-name" autocomplete="off" spellcheck="false"></label>
-  <label id="fd-exportbox"><input type="checkbox" id="fd-export"> <span data-t="fd.export">Также скачать файл (.kpr)</span></label>
-  <p class="fd-buttons"><button type="button" id="fd-import" data-t="fd.import">Открыть файл с диска</button><span></span><button type="button" id="fd-cancel" data-t="cancel">Отмена</button><button type="submit" id="fd-ok"></button></p>
+  <label id="fd-namebox"><span data-t="fd.name">文件名</span> <input id="fd-name" autocomplete="off" spellcheck="false"></label>
+  <label id="fd-exportbox"><input type="checkbox" id="fd-export"> <span data-t="fd.export">同时下载存档文件（.kpr）</span></label>
+  <p class="fd-buttons"><button type="button" id="fd-import" data-t="fd.import">打开本地文件</button><span></span><button type="button" id="fd-cancel" data-t="cancel">取消</button><button type="submit" id="fd-ok"></button></p>
   <input type="file" id="fd-file" accept=".kpr,.txt,*/*" hidden>
 </form></div>
 <div id="msg"><div><div id="msgtext"></div><p style="text-align:right;margin:12px 0 0"><button id="msgok" data-t="ok">OK</button></p></div></div>
@@ -640,7 +640,7 @@
 <input id="edit" autocomplete="off">
 <script src="js/palette.js?v=0ed44b96e3"></script>
 <script src="zh-input.js"></script>
-<script src="js/bundle.js?v=zh-CN-1"></script>
+<script src="js/bundle.js?v=be7bc8f924"></script>
 <script src="js/vm.js?v=d5f06029a2"></script>
 <script src="js/lingo_do.js?v=9cca3b3806"></script>
 <script src="js/builtins.js?v=346766bbb5"></script>
@@ -648,15 +648,15 @@
 <script src="js/font.js?v=b511521722"></script>
 <script src="js/font_cyr.js?v=74dede14e0"></script>
 <script src="js/xobjects.js?v=098e359c4b"></script>
-<script src="js/player.js?v=9d4668996a"></script>
+<script src="js/player.js?v=82a1b581e6"></script>
 <script src="js/kaiwa3.js?v=b9406ea715"></script>
-<script src="js/ui_text.js?v=209af14166"></script>
+<script src="js/ui_text.js?v=719f6f5922"></script>
 <script src="js/item_icons.js?v=aff81407bb"></script>
-<script src="js/ui_menu.js?v=zh-hud-1"></script>
-<script src="js/place_names.js?v=54a1a60b4d"></script>
+<script src="js/ui_menu.js?v=a89fc43319"></script>
+<script src="js/place_names.js?v=216f5a2c2e"></script>
 <script src="js/ui_saves.js?v=a6d66ce324"></script>
 <script src="js/ui_qol.js?v=548ad5f400"></script>
-<script src="js/ui_tutorial.js?v=b9ea38d146"></script>
+<script src="js/ui_tutorial.js?v=1812b3d27c"></script>
 <script src="js/ui_settings.js?v=7866d0cb23"></script>
 <script>
 'use strict';

@@ -305,6 +305,9 @@ const CokUI = (() => {
       const chantOptions = list.split(',').map(t => t.trim());
       if (chantOptions.includes('南无阿弥陀佛')) return ['南无阿弥陀佛'];
       if (chantOptions.includes('南无')) return ['南无'];
+      // The first Chinese alias is tailored to this question.
+      const example = chantOptions.find(t => /^[一-鿿]+$/.test(t) && !RUDE.test(t));
+      if (example) return [example];
     }
     let items = list.split(',').map((t) => t.replace(/[\r\n]+/g, ' ').trim()).filter((t) => t && !RUDE.test(t));
     items = items.filter((t) => { const k = normA(t); return CANON.test(k) || k.length > 4 || !items.some((o) => o !== t && normA(o).startsWith(k + (/[a-zа-яё]$/i.test(k) ? ' ' : ''))); });
@@ -379,7 +382,7 @@ const CokUI = (() => {
       const head = document.createElement('div'); head.className = 'chiphead'; head.textContent = T('chips.title');
       const genshinPrompt = S.lang === 'ru' && /GENSHIN2(?:[.]DXR)?$/i.test(p.movie.name);
       const acquaintance = genshinPrompt && lists[0].split(',').includes('认识');
-      if (acquaintance) head.textContent = '你认识这位亡者吗？';
+      if (acquaintance) head.textContent = '您认识这位亡者吗？';
       else if (genshinPrompt && chantTitles(lists)) head.textContent = '请跟念佛号';
       const cols = document.createElement('div'); cols.className = 'chipcols';
       box.append(head, cols);
