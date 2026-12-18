@@ -510,7 +510,7 @@ class Player {
       if (id && (i ? f.soundType2 : f.soundType1) !== 0x16) this.playMemberSound(ch, id, false, true);
       else {
         const e = this.soundChannels.get(ch);
-        if (e && e.fromScore) { if (e.loop) this.stopSound(ch); else e.leftScore = true; }
+        if (e && e.fromScore) { if (e.loop || e.stopOnExit) this.stopSound(ch); else e.leftScore = true; }
       }
     });
     const pt = this.puppetTrans, tType = f.transType || (pt && pt.type);
@@ -1499,9 +1499,15 @@ class Player {
     this.soundToken.set(chNum, token);
     const buf = await this.decodeMemberSound(r);
     if (!buf || this.soundToken.get(chNum) !== token) return;
-    this.playBuffer(chNum, buf, castNum, r.m.loop);
+    // Both street encounters mark Nichizo's chant as looping ambience.
+    // Play it once per cue, but still cut it off when the cue ends.
+    const chant = r.m.name === '日蔵-お経';
+    this.playBuffer(chNum, buf, castNum, r.m.loop && !chant);
     const ent = this.soundChannels.get(chNum);       // none while a line is skipped (the sound is held)
-    if (ent) ent.fromScore = fromScore;
+    if (ent) {
+      ent.fromScore = fromScore;
+      ent.stopOnExit = chant;
+    }
   }
   playBuffer(chNum, buf, tag, loop = false) {
     if (this.skip && !loop) { this.skip.held = (this.skip.held || []).filter((h) => h[0] !== chNum); this.skip.held.push([chNum, buf, tag]); this.stopSound(chNum); return; }
