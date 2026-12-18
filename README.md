@@ -4,6 +4,8 @@
 
 本汉化基于 opportunistic 制作的 **Cosmology of Kyoto** 浏览器版。[https://opportunistic.itch.io/cosmology-of-kyoto](https://opportunistic.itch.io/cosmology-of-kyoto)
 
+本项目免费开源，地址为 [https://github.com/fzm121516/Cosmology-Of-Kyoto-Chinese-Translations/](https://github.com/fzm121516/Cosmology-Of-Kyoto-Chinese-Translations/)。
+
 > **免责声明**　《Cosmology of Kyoto》的相关权利归 SOFTEDGE 和 Yano Electric 所有。本汉化为非官方项目，项目维护者与上述两家公司无隶属或合作关系。如您是权利人并希望下架本汉化，请联系项目维护者，我们将按您的要求下架。
 
 ## 开始游戏
