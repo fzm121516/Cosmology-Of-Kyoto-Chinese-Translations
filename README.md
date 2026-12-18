@@ -2,6 +2,10 @@
 
 《Cosmology of Kyoto》浏览器版 v1.2 的简体中文整合版。你可以在平安京的街巷中探索，与路人交谈，也可以打开游戏内的百科，查阅沿途遇到的人物、建筑和传说。
 
+本汉化基于 opportunistic 制作的 **Cosmology of Kyoto** 浏览器版。[https://opportunistic.itch.io/cosmology-of-kyoto](https://opportunistic.itch.io/cosmology-of-kyoto)
+
+> **免责声明**　《Cosmology of Kyoto》的相关权利归 SOFTEDGE 和 Yano Electric 所有。本汉化为非官方项目，项目维护者与上述两家公司无隶属或合作关系。如您是权利人并希望下架本汉化，请联系项目维护者，我们将按您的要求下架。
+
 ## 开始游戏
 
 1. 如果下载的是压缩包，先完整解压到准备长期使用的文件夹。
